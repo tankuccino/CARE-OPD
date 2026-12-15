@@ -1,0 +1,41 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+*.egg-info/
+wandb/
+
+# local weights / outputs
+pretrained
+reward_ckpts
+logs/
+log_save_images/
+
+# control runner (Isambard): env, caches, outputs
+.venv-isambard/
+.cache/
+.tools/
+experiments/ablations/out/
+care_controls_results.tar.gz*
+
+# Local environments, credentials, downloads and runs
+.env
+.env.*
+.venv*/
+*.log
+*.out
+*.err
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+runs/
+eval_out/
+evaluation_output/
+plots/output/
+.vscode/
+.idea/
+
+probe_out/
+build/
+dist/

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "care-opd"
+version = "0.1.0"
+description = "Calibrated reward extrapolation for multi-teacher on-policy distillation"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["care_opd*", "configs*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"care_opd" = ["LICENSE"]
+"care_opd.rewards" = ["assets/*.txt", "test_cases/*.png", "test_cases/*.jpg"]
+"configs" = ["accelerate/*.yaml"]

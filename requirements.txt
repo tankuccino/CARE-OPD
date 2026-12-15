@@ -1,0 +1,15 @@
+# Training on Python 3.10. Install torch and torchvision for your CUDA version first.
+accelerate==1.13.0
+diffusers==0.32.2
+transformers==4.49.0
+peft==0.14.0
+huggingface-hub==0.36.2
+numpy==2.2.6
+ml-collections==1.1.0
+wandb==0.31.0
+absl-py
+pillow
+protobuf
+safetensors
+sentencepiece
+tqdm

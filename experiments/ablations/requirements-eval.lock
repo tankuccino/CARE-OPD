@@ -1,0 +1,11 @@
+# Extra packages for the full evaluation suite, installed --no-deps on top of requirements.lock
+# (all their dependencies are already pinned there). mmcv 2.1.0 is compiled separately on a GPU
+# node by job_build_geneval.sbatch. Versions = the verified reward env.
+mmengine==0.10.7
+mmdet==3.3.0
+pycocotools==2.0.11
+terminaltables==3.1.10
+addict==2.4.0
+yapf==0.43.0
+# ImageReward imports OpenAI CLIP
+clip @ git+https://github.com/openai/CLIP.git@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
