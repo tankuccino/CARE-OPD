@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # This file is also sourced by the Slurm runner.
-hf() { "${HF_BIN:-hf}" download "$@" > /dev/null; }
+hf() { command "${HF_BIN:-hf}" download "$@" > /dev/null; }
 fetch() {  # fetch <url> <file>: download once
   [ -s "$2" ] && return
   curl -fL --retry 3 -sS -o "$2.part" "$1"
