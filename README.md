@@ -19,6 +19,11 @@ CARE-OPD distills three reward-aligned teachers into one SD3.5-Medium student. E
 
 ![CARE-OPD training with teacher-specific extrapolation and a sampled query step](assets/method.png)
 
+## Release
+
+- [x] Training and evaluation code
+- [ ] Trained CARE-OPD checkpoints on Hugging Face (coming soon)
+
 ## Main Results
 
 <p align="center">
