@@ -7,7 +7,7 @@
 Tiankuo Hou · Zhong Fan · Ronghui Mu · Xiaoyang Wang<br>
 University of Exeter · **AAAI 2027**
 
-[![arXiv](https://img.shields.io/badge/arXiv-2612.16783-b31b1b.svg)](https://arxiv.org/abs/2612.16783)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.16783-b31b1b.svg)](https://arxiv.org/abs/2612.16783) [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Weights-FFD21E?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/tankucc1no/CARE-OPD-Dense-SD3.5-Medium)
 
 [Main Results](#main-results) · [Installation](#installation) · [Training](#training) · [Evaluation](#evaluation) · [Reproduction](#reproducing-the-paper) · [Citation](#citation)
 
@@ -18,11 +18,6 @@ University of Exeter · **AAAI 2027**
 CARE-OPD distills three reward-aligned teachers into one SD3.5-Medium student. Each teacher has its own budget for extrapolating beyond its prediction along the direction from the frozen reference to the teacher.
 
 ![CARE-OPD training with teacher-specific extrapolation and a sampled query step](assets/method.png)
-
-## Release
-
-- [x] Training and evaluation code
-- [ ] Trained CARE-OPD checkpoints on Hugging Face (coming soon)
 
 ## Main Results
 
@@ -100,7 +95,14 @@ See the [training protocol](docs/experiments.md#reproducing-the-training-protoco
 Use the [scoring environment](docs/experiments.md#scoring-environment) for full metrics. Run the following from the repository root, passing the directory **containing** `lora/`.
 
 ```bash
-ckpt=runs/dense/checkpoints/checkpoint-751
+# Download the dense student from Hugging Face
+ckpt=runs/hf-dense
+hf download tankucc1no/CARE-OPD-Dense-SD3.5-Medium \
+  adapter_config.json adapter_model.safetensors --local-dir "$ckpt/lora"
+
+# Or skip the download and use your own checkpoint
+# ckpt=runs/dense/checkpoints/checkpoint-751
+
 python care.py eval "$ckpt" --dataset pickscore
 python care.py eval "$ckpt" --dataset ocr
 python care.py eval "$ckpt" --dataset geneval
